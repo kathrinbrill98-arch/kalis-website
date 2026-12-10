@@ -28,7 +28,7 @@ LEISTUNGEN.forEach((l,i)=>{
 
 // Fenster öffnen/schließen (eigene Lösung statt <dialog>, damit es auf dem iPhone zuverlässig läuft)
 function auf(m){m.hidden=false;document.documentElement.classList.add("modal-offen")}
-function zu(m){m.hidden=true;if(dlg.hidden&&lb.hidden)document.documentElement.classList.remove("modal-offen");if(m===dlg)dc.innerHTML=""}
+function zu(m){m.hidden=true;if(dlg.hidden&&lb.hidden)document.documentElement.classList.remove("modal-offen");if(m===dlg){dc.innerHTML="";if(location.hash==="#termin")history.replaceState(null,"",location.pathname+location.search)}}
 function oeffnen(){auf(dlg);dc.scrollTop=0}
 
 function zeigen(i){
@@ -132,3 +132,6 @@ if(faq.length){const s=document.createElement("script");s.type="application/ld+j
 // Wischen auf dem Handy
 let tx=0;lb.addEventListener("touchstart",ev=>tx=ev.touches[0].clientX,{passive:true});
 lb.addEventListener("touchend",ev=>{const d=ev.changedTouches[0].clientX-tx;if(Math.abs(d)>40)zeigeBild(lbI+(d<0?1:-1))});
+// Direktlink zum Buchungsfenster: kaliscosmetics.de/#termin (z. B. für Google-Profil oder Instagram)
+function terminAusLink(){if(location.hash==="#termin")waehlen()}
+terminAusLink();window.addEventListener("hashchange",terminAusLink);
