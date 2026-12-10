@@ -108,7 +108,7 @@ const LEISTUNGEN = [
         "preise": [
           { "name": "Cashmere Brows", "preis": "399 €", "aktion": "299 €", "aktionBis": "2026-12-31" },
           { "name": "Powder Brows", "preis": "379 €" },
-          { "name": "Velvet Lips", "preis": "399 €" },
+          { "name": "Velvet Lips", "preis": "379 €" },
           { "name": "3D Lips", "preis": "399 €" },
           { "name": "Nachbehandlung Lippen & Augenbrauen", "preis": "179 €" },
           { "name": "Wimpernkranzverdichtung", "preis": "129 €" },
