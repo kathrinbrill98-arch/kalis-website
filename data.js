@@ -12,6 +12,20 @@ const PLANITY = {
   "lisa": "https://www.planity.com/de-DE/kalis-x-lisa-arnold-34289-zierenberg"
 };
 
+// Gruß ganz oben auf der Seite (z. B. Weihnachten, Ostern, Urlaub).
+// "bis": letzter Tag der Anzeige (JJJJ-MM-TT) – danach verschwindet der Gruß von selbst.
+// "link" + "linkText": optionaler Link darunter, "linkBis": letzter Tag für den Link.
+// Kein Gruß gewünscht: "titel" leer lassen ("").
+const GRUSS = {
+  "titel": "Frohe Weihnachten",
+  "text": "Danke für dein Vertrauen in diesem Jahr! Wir wünschen dir und deinen Liebsten eine wunderschöne Weihnachtszeit und einen guten Start ins neue Jahr.",
+  "von": "Kathi, Lisa, Sonja, Anna & Laura",
+  "link": "https://wa.me/4915630010489?text=Hallo%2C%20ich%20m%C3%B6chte%20gern%20einen%20Gutschein%20von%20Kalis%20Cosmetics%20verschenken.",
+  "linkText": "Noch ein Geschenk gesucht? Gutschein anfragen",
+  "linkBis": "2026-12-24",
+  "bis": "2027-01-06"
+};
+
 // Aktuelles & Specials (oben auf der Seite, Reihenfolge = Anzeige)
 // "bis": letzter Tag, an dem der Eintrag angezeigt wird (Format JJJJ-MM-TT). Leer = immer anzeigen.
 // "buchen": Konto aus PLANITY (zeigt einen Buchungsbutton), leer = kein Button.
@@ -46,7 +60,7 @@ const AKTUELLES = [
   {
     "label": "Gutschein-Special",
     "titel": "Brows zum Verschenken",
-    "text": "Cashmere Brows als Gutschein für 299 € statt 399 €, einzulösen bis 01.04.2027. Schreiben Sie uns einfach eine Nachricht.",
+    "text": "Cashmere Brows als Gutschein für 299 € statt 399 €, einzulösen bis 01.04.2027. Schreib uns einfach eine Nachricht.",
     "bild": "einblick-3.jpg",
     "bis": "2026-12-31",
     "buchen": "",
@@ -87,7 +101,7 @@ const LEISTUNGEN = [
     "titel": "Permanent Make-up",
     "bild": "lippen-1.jpg",
     "wer": "Kathi",
-    "text": "Natürlich betonte Augenbrauen und ausdrucksvolle Lippen. Ich nehme mir Zeit für Ihre Wünsche und berate Sie persönlich.",
+    "text": "Natürlich betonte Augenbrauen und ausdrucksvolle Lippen. Ich nehme mir Zeit für deine Wünsche und berate dich persönlich.",
     "gruppen": [
       {
         "name": "",
@@ -290,7 +304,7 @@ const LEISTUNGEN = [
     "bild": "einblick-5.jpg",
     "wer": "Laura",
     "text": "Gepflegte Nägel in Natur, Farbe oder Design. Neue Nageltermine vergibt aktuell Laura.",
-    "preisHinweis": "Die hier genannten Nagelpreise gelten ab Januar 2027. Bis dahin gelten die aktuellen Preise, die Sie bei der Online-Buchung (Planity) sehen.",
+    "preisHinweis": "Die hier genannten Nagelpreise gelten ab Januar 2027. Bis dahin gelten die aktuellen Preise, die du bei der Online-Buchung (Planity) siehst.",
     "preisHinweisBis": "2026-12-31",
     "gruppen": [
       {
@@ -377,13 +391,13 @@ const TEAM = [
     "name": "Kathi",
     "rolle": "Permanent Make-up, Waxing, Nageldesign",
     "foto": "kathi.jpg",
-    "text": "Ich möchte, dass Sie sich rundum wohlfühlen und Ihre natürliche Schönheit zur Geltung kommt."
+    "text": "Ich möchte, dass du dich rundum wohlfühlst und deine natürliche Schönheit zur Geltung kommt."
   },
   {
     "name": "Lisa",
     "rolle": "Kosmetik, Kryolipolyse, Brasilianische Lymphdrainage, Wimpern",
     "foto": "lisa.jpg",
-    "text": "Seit 2017 arbeite ich in der Beauty-Branche. Mein Anspruch ist das bestmögliche Ergebnis für Sie."
+    "text": "Seit 2017 arbeite ich in der Beauty-Branche. Mein Anspruch ist das bestmögliche Ergebnis für dich."
   },
   {
     "name": "Sonja",

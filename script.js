@@ -15,7 +15,7 @@ const sortiert=pr=>pr;
 const gruppenSortiert=gr=>gr||[];
 const liste=g=>(g.name?"<h4>"+e(g.name)+"</h4>":"")+(g.text?"<p>"+e(g.text)+"</p>":"")+"<ul>"+sortiert(g.preise).map(zeile).join("")+"</ul>";
 
-const AGB_HINWEIS='<p class="agb-hinweis">Die Buchung öffnet Planity in einem neuen Fenster. Verbindlich ist der Preis bei Planity. Bitte sagen Sie Termine mindestens 24 Stunden vorher ab. Es gelten unsere <a href="agb.html" target="_blank">AGB</a>.</p>';
+const AGB_HINWEIS='<p class="agb-hinweis">Die Buchung öffnet Planity in einem neuen Fenster. Verbindlich ist der Preis bei Planity. Bitte sag Termine mindestens 24 Stunden vorher ab. Es gelten unsere <a href="agb.html" target="_blank">AGB</a>.</p>';
 // Buchungslink zu Planity (Konto aus PLANITY in data.js)
 const planityLink=(konto,text,klasse)=>'<a class="'+(klasse||"btn")+'" href="'+e(PLANITY[konto]||"#")+'" target="_blank" rel="noopener">'+text+'</a>';
 
@@ -47,10 +47,10 @@ function zeigen(i){
 // Alle Buttons "Termin buchen" (Menü, oben, Kontakt): erst auswählen, bei wem gebucht wird
 document.querySelectorAll(".termin").forEach(a=>a.onclick=ev=>{ev.preventDefault();menuZu();waehlen()});
 function waehlen(){
-  dc.innerHTML='<div class="d"><h3>Termin buchen</h3><p class="who">Bei wem möchten Sie buchen?</p><div class="wahl">'+
+  dc.innerHTML='<div class="d"><h3>Termin buchen</h3><p class="who">Bei wem möchtest du buchen?</p><div class="wahl">'+
     planityLink("kathi",'<strong>Kathi ↗</strong><span>Permanent Make-up, Waxing</span>',"wahl-k")+
     planityLink("lisa",'<strong>Lisa, Anna & Laura ↗</strong><span>Brasilianische Lymphdrainage, Kryolipolyse, Kosmetik, Wimpern & Brauen, Massage, Nageldesign (Laura)</span>',"wahl-k")+
-    '</div><p class="note">Lieber persönlich? Schreiben Sie uns per <a href="https://wa.me/4915630010489?text=Hallo%2C%20ich%20m%C3%B6chte%20gern%20einen%20Termin%20bei%20Kalis%20vereinbaren." target="_blank" rel="noopener">WhatsApp</a> oder rufen Sie an: <a href="tel:+4915630010489">0156 / 30010489</a>.</p>'+
+    '</div><p class="note">Lieber persönlich? Schreib uns per <a href="https://wa.me/4915630010489?text=Hallo%2C%20ich%20m%C3%B6chte%20gern%20einen%20Termin%20bei%20Kalis%20vereinbaren." target="_blank" rel="noopener">WhatsApp</a> oder ruf an: <a href="tel:+4915630010489">0156 / 30010489</a>.</p>'+
     '<p class="note">Fußpflege bei Sonja: Termine nur für bestehende Kundinnen, bitte telefonisch unter <a href="tel:+491725686718">0172 / 5686718</a>.</p>'+
     AGB_HINWEIS+'<div style="height:30px"></div></div>';
   oeffnen();
@@ -76,6 +76,16 @@ pl.querySelectorAll("summary").forEach(s=>s.addEventListener("click",ev=>{if(!ha
 function preislisteAnpassen(){pl.querySelectorAll(".pl").forEach(d=>d.open=!handy.matches)}
 preislisteAnpassen();handy.addEventListener("change",preislisteAnpassen);
 
+// Gruß oben (GRUSS in data.js): verschwindet nach "bis" von selbst
+const gruss=typeof GRUSS!=="undefined"?GRUSS:null,grussEl=document.getElementById("gruss");
+if(gruss&&gruss.titel&&(!gruss.bis||gruss.bis>=heute)){
+  const mitLink=gruss.link&&(!gruss.linkBis||gruss.linkBis>=heute);
+  grussEl.innerHTML='<p class="gruss-titel">'+e(gruss.titel)+'</p><p>'+e(gruss.text||"")+'</p>'+
+    (gruss.von?'<p class="gruss-von">'+e(gruss.von)+'</p>':'')+
+    (mitLink?'<a href="'+e(gruss.link)+'"'+(/^https?:/.test(gruss.link)?' target="_blank" rel="noopener"':'')+'>'+e(gruss.linkText||"Mehr erfahren")+'</a>':'');
+  grussEl.hidden=false;
+}
+
 // Aktuelles: abgelaufene Einträge ("bis" in der Vergangenheit) werden automatisch ausgeblendet
 const news=(typeof AKTUELLES!=="undefined"?AKTUELLES:[]).filter(a=>!a.bis||a.bis>=heute);
 const newsEl=document.getElementById("news");
@@ -90,7 +100,7 @@ newsEl.innerHTML=news.map(a=>'<article class="card'+(a.gross?' gross':'')+'">'+
 if(!news.length)document.getElementById("aktuelles").hidden=true;
 
 document.getElementById("team-g").innerHTML=TEAM.map(m=>"<div>"+
-  (m.foto?'<img loading="lazy" src="'+e(m.foto)+'" alt="'+e(m.name)+'">':'<div class="ph"></div>')+
+  (m.foto?'<img loading="lazy" src="'+e(m.foto)+'" alt="'+e(m.name+' – '+m.rolle+' bei Kalis Cosmetics in Zierenberg')+'">':'<div class="ph"></div>')+
   '<h3>'+e(m.name)+'</h3><p class="rolle">'+e(m.rolle)+'</p>'+(m.text?'<p>'+e(m.text)+'</p>':'')+'</div>').join("");
 // Galerie: "Unser Studio" (erst 6 Bilder, Rest per "Mehr anzeigen") und
 // "Ergebnisse unserer Arbeit" mit einem Reiter je Leistung. Klick auf ein Bild öffnet es groß.
@@ -116,6 +126,9 @@ document.getElementById("lb-next").onclick=()=>zeigeBild(lbI+1);
 document.getElementById("lb-zu").onclick=()=>zu(lb);
 lb.addEventListener("click",ev=>{if(ev.target===lb)zu(lb)});
 document.addEventListener("keydown",ev=>{if(lb.hidden)return;if(ev.key==="ArrowLeft")zeigeBild(lbI-1);if(ev.key==="ArrowRight")zeigeBild(lbI+1)});
+// Häufige Fragen: werden zusätzlich als Info für Google (FAQPage) bereitgestellt – direkt aus dem Text der Seite
+const faq=[...document.querySelectorAll("#fragen details")].map(d=>({"@type":"Question","name":d.querySelector("summary").textContent.trim(),"acceptedAnswer":{"@type":"Answer","text":d.querySelector("p").textContent.trim()}}));
+if(faq.length){const s=document.createElement("script");s.type="application/ld+json";s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq});document.head.appendChild(s)}
 // Wischen auf dem Handy
 let tx=0;lb.addEventListener("touchstart",ev=>tx=ev.touches[0].clientX,{passive:true});
 lb.addEventListener("touchend",ev=>{const d=ev.changedTouches[0].clientX-tx;if(Math.abs(d)>40)zeigeBild(lbI+(d<0?1:-1))});

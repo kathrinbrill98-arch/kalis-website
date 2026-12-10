@@ -7,7 +7,7 @@ Einfache Website aus HTML-Dateien, ohne Baukasten und ohne Installation.
 | Datei | Wofür |
 |---|---|
 | `data.js` | **Preise, Aktuelles/Specials, Team, Galerie, Planity-Schlüssel.** Hier wird fast alles geändert. |
-| `index.html` | Seitengerüst, Über uns, Kontakt, Impressum, Datenschutz |
+| `index.html` | Seitengerüst, Über uns, Häufige Fragen, Kontakt, Impressum, Datenschutz |
 | `agb.html` | Allgemeine Geschäftsbedingungen |
 | `style.css` | Farben, Schrift, Abstände |
 | `script.js` | Baut Kacheln, Preisliste, Buchungsfenster und Galerie auf (normalerweise nicht anfassen) |
@@ -23,6 +23,10 @@ Einfache Website aus HTML-Dateien, ohne Baukasten und ohne Installation.
 - **Aktuelles/Specials:** Eintrag in `AKTUELLES` hinzufügen. Mit `"bis"` verschwindet er nach dem Datum von selbst.
 - **Galerie:** Foto hochladen (in den Hauptordner) und den Dateinamen eintragen: Studio-Bilder in `GALERIE_STUDIO` (die ersten 6 werden direkt gezeigt), Arbeitsergebnisse in `GALERIE_ERGEBNISSE` bei der passenden Leistung, z. B. `"lippen-5.jpg"`. Jede Leistung dort wird automatisch ein eigener Reiter.
 - **Team:** In `TEAM` Name, Rolle, Foto und Text ändern.
+- **Gruß ganz oben (z. B. Weihnachten, Ostern, Urlaub):** In `GRUSS` Titel und Text ändern. Mit `"bis"` verschwindet er von selbst. Kein Gruß: `"titel": ""`.
+- **Häufige Fragen:** stehen direkt in `index.html` im Bereich „Häufige Fragen“. Text ändern oder einen `<details>`-Block kopieren – Google bekommt die Fragen automatisch mit.
+
+Die Website spricht Kundinnen und Kunden mit **du** an – neue Texte bitte genauso schreiben.
 
 Fotos vorher verkleinern (ca. 1400 Pixel lange Seite), sonst lädt die Seite langsam.
 
